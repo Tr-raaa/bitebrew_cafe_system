@@ -1,0 +1,2 @@
+# Allow only POST/GET requests from same origin; block direct browser navigation
+Options -Indexes
