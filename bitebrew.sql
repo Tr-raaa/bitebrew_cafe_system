@@ -138,30 +138,30 @@ INSERT INTO `categories` (`name`, `slug`, `icon`, `sort_order`) VALUES
 ('Sweet',       'sweet',       'cake',        5);
 
 -- Menu Items
-INSERT INTO `menu_items` (`category_id`,`name`,`description`,`price`,`price_hot`,`price_iced`,`status`,`is_featured`) VALUES
+INSERT INTO `menu_items` (`category_id`,`name`,`description`,`price`,`price_hot`,`price_iced`,`image_url`,`status`,`is_featured`) VALUES
 -- Coffee (cat 1)
-(1,'Espresso',         'Rich single-origin espresso, bold and intense.',    15000, 15000, NULL,  'active', 0),
-(1,'Americano',        'Espresso diluted with hot water for a clean taste.', 18000, 18000, 20000, 'active', 1),
-(1,'Cappuccino',       'Espresso with steamed milk and thick foam.',         22000, 22000, 24000, 'active', 1),
-(1,'Macchiato',        'Espresso "stained" with a splash of milk foam.',     18000, 18000, NULL,  'active', 0),
+(1,'Espresso',         'Rich single-origin espresso, bold and intense.',    15000, 15000, NULL,  'assets/images/espresso.png', 'active', 0),
+(1,'Americano',        'Espresso diluted with hot water for a clean taste.', 18000, 18000, 20000, 'assets/images/americano.png', 'active', 1),
+(1,'Cappuccino',       'Espresso with steamed milk and thick foam.',         22000, 22000, 24000, 'assets/images/cappuccino.png', 'active', 1),
+(1,'Macchiato',        'Espresso "stained" with a splash of milk foam.',     18000, 18000, NULL,  'assets/images/macchiato.png', 'active', 0),
 -- Non-Coffee (cat 2)
-(2,'Iced Fruit Tea',   'House-blend fruit tea, refreshing and vibrant.',     25000, NULL,  25000, 'active', 0),
-(2,'Matcha Latte',     'Premium Japanese matcha with creamy oat milk.',      25000, 25000, 28000, 'active', 1),
-(2,'Milk Tea',         'Classic Hong Kong-style milk tea, smooth and bold.', 26000, NULL,  26000, 'active', 0),
+(2,'Iced Fruit Tea',   'House-blend fruit tea, refreshing and vibrant.',     25000, NULL,  25000, 'assets/images/iced_fruit_tea.png', 'active', 0),
+(2,'Matcha Latte',     'Premium Japanese matcha with creamy oat milk.',      25000, 25000, 28000, 'assets/images/matcha_latte.png', 'active', 1),
+(2,'Milk Tea',         'Classic Hong Kong-style milk tea, smooth and bold.', 26000, NULL,  26000, 'assets/images/milk_tea.png', 'active', 0),
 -- Classic (cat 3)
-(3,'Croissant',               'Buttery, flaky, golden — a Parisian staple.', 20000, NULL, NULL, 'active', 0),
-(3,'Pain au Chocolat',        'Dark chocolate tucked inside layers of pastry.', 22000, NULL, NULL, 'active', 1),
-(3,'Danish Pastry Cream Cheese','Creamy cheese filling in a delicate Danish shell.', 22000, NULL, NULL, 'active', 0),
-(3,'Cinnamon Roll',           'Soft spiral roll with cinnamon-sugar swirl.',  21000, NULL, NULL, 'active', 0),
+(3,'Croissant',               'Buttery, flaky, golden — a Parisian staple.', 20000, NULL, NULL, 'assets/images/default_classic.png', 'active', 0),
+(3,'Pain au Chocolat',        'Dark chocolate tucked inside layers of pastry.', 22000, NULL, NULL, 'assets/images/pain_au_chocolat.png', 'active', 1),
+(3,'Danish Pastry Cream Cheese','Creamy cheese filling in a delicate Danish shell.', 22000, NULL, NULL, 'assets/images/danish_cream_cheese.png', 'active', 0),
+(3,'Cinnamon Roll',           'Soft spiral roll with cinnamon-sugar swirl.',  21000, NULL, NULL, 'assets/images/cinnamon_roll.png', 'active', 0),
 -- Savory (cat 4)
-(4,'Cheese & Spinach Puff',   'Flaky puff pastry filled with cheese and fresh spinach.', 24000, NULL, NULL, 'active', 0),
-(4,'Ham & Cheese Croissant',  'Savory croissant layered with premium ham and gouda.',    30000, NULL, NULL, 'active', 0),
-(4,'Mushroom Quiche Slice',   'Rich egg custard with sautéed mushrooms in a tart shell.', 32000, NULL, NULL, 'active', 0),
+(4,'Cheese & Spinach Puff',   'Flaky puff pastry filled with cheese and fresh spinach.', 24000, NULL, NULL, 'assets/images/cheese_spinach_puff.png', 'active', 0),
+(4,'Ham & Cheese Croissant',  'Savory croissant layered with premium ham and gouda.',    30000, NULL, NULL, 'assets/images/ham_cheese_croissant.png', 'active', 0),
+(4,'Mushroom Quiche Slice',   'Rich egg custard with sautéed mushrooms in a tart shell.', 32000, NULL, NULL, 'assets/images/mushroom_quiche.png', 'active', 0),
 -- Sweet (cat 5)
-(5,'Mixed Berry Tart',        'Buttery tart shell with pastry cream and fresh berries.', 28000, NULL, NULL, 'active', 0),
-(5,'Lemon Meringue Tart',     'Tangy lemon curd topped with toasted meringue peaks.',    26000, NULL, NULL, 'active', 0),
-(5,'Nutella Puff Pastry Twists','Twisted puff pastry filled with rich hazelnut spread.', 23000, NULL, NULL, 'active', 0),
-(5,'Matcha Cream Danish',     'Matcha custard cream folded into a delicate Danish.',     28000, NULL, NULL, 'active', 0);
+(5,'Mixed Berry Tart',        'Buttery tart shell with pastry cream and fresh berries.', 28000, NULL, NULL, 'assets/images/mixed_berry_tart.png', 'active', 0),
+(5,'Lemon Meringue Tart',     'Tangy lemon curd topped with toasted meringue peaks.',    26000, NULL, NULL, 'assets/images/lemon_meringue_tart.png', 'active', 0),
+(5,'Nutella Puff Pastry Twists','Twisted puff pastry filled with rich hazelnut spread.', 23000, NULL, NULL, 'assets/images/nutella_puff_pastry.png', 'active', 0),
+(5,'Matcha Cream Danish',     'Matcha custard cream folded into a delicate Danish.',     28000, NULL, NULL, 'assets/images/matcha_cream_danish.png', 'active', 0);
 
 -- Inventory
 INSERT INTO `inventory` (`name`,`unit`,`stock_current`,`stock_minimum`,`cost_per_unit`,`supplier`) VALUES

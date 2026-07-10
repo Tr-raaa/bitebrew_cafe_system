@@ -66,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     /* Left panel — illustration */
+    /* Left panel — illustration */
     .panel-left {
       flex: 1;
       background: linear-gradient(160deg, #6B4F3A 0%, #4A3427 50%, #2B1F18 100%);
@@ -73,89 +74,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 60px 50px;
+      padding: 60px 40px;
       position: relative;
       overflow: hidden;
     }
 
-    .panel-left::before {
-      content: '';
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(198,139,89,0.18) 0%, transparent 70%);
-      top: -100px;
-      right: -100px;
-    }
-
-    .panel-left::after {
-      content: '';
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(168,181,162,0.12) 0%, transparent 70%);
-      bottom: -50px;
-      left: -50px;
-    }
-
     .brand-logo {
       font-family: 'Playfair Display', serif;
-      font-size: 42px;
+      font-size: 80px;
       color: #fff;
       font-weight: 700;
       letter-spacing: -0.5px;
-      position: relative;
-      z-index: 1;
+      line-height: 1.2;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
     }
 
-    .brand-logo span { color: var(--caramel); }
+    .brand-logo span { 
+      color: var(--caramel); 
+      position: relative;
+      display: inline-block;
+      animation: heartBeat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
 
     .brand-tagline {
-      color: rgba(255,255,255,0.55);
-      font-size: 14px;
+      color: var(--pastry);
+      font-size: 24px;
       margin-top: 10px;
-      letter-spacing: 2px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      font-weight: 300;
-      position: relative;
-      z-index: 1;
+      font-weight: 500;
+      opacity: 0.9;
+      text-align: center;
     }
 
-    .coffee-illustration {
-      font-size: 120px;
-      margin: 50px 0 30px;
-      position: relative;
-      z-index: 1;
-      animation: float 4s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(-12px); }
-    }
-
-    .feature-list {
-      list-style: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: rgba(255,255,255,0.7);
-      font-size: 13.5px;
-      margin-bottom: 12px;
-    }
-
-    .feature-list li .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
+    .divider-short {
+      width: 120px;
+      height: 4px;
       background: var(--caramel);
-      flex-shrink: 0;
+      margin: 30px auto;
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+
+    .panel-image {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      transition: transform 0.3s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .panel-image:hover {
+      transform: scale(1.03);
     }
 
     /* Right panel — form */
@@ -297,14 +274,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="panel-left">
   <div class="brand-logo">Bite <span>&</span> Brew</div>
   <div class="brand-tagline">Coffee &amp; Pastries</div>
-  <div class="coffee-illustration">☕</div>
-  <ul class="feature-list">
-    <li><span class="dot"></span>AI-Powered Business Intelligence</li>
-    <li><span class="dot"></span>Real-time Sales Analytics</li>
-    <li><span class="dot"></span>Inventory Management & Alerts</li>
-    <li><span class="dot"></span>Premium POS Experience</li>
-    <li><span class="dot"></span>Transaction History & Reports</li>
-  </ul>
+  <div class="divider-short"></div>
+  <img src="assets/images/Bite___Brew__1_-removebg-preview.png" alt="Bite & Brew Coffee" class="panel-image">
 </div>
 
 <div class="panel-right">

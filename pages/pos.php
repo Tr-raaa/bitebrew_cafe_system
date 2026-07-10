@@ -58,12 +58,19 @@ $menuItems  = $db->query("SELECT mi.*, c.name cat_name, c.slug cat_slug FROM men
            data-out="<?= $isOut ? '1':'0' ?>"
            data-low="<?= $isLow ? '1':'0' ?>"
            onclick="addToCart(this)">
-        <div class="h-28 flex items-center justify-center text-4xl relative"
+        <div class="h-28 flex items-center justify-center text-4xl relative overflow-hidden"
              style="background:linear-gradient(135deg,#F4EDE5,#EDE0D2)">
-          <?php
-          $slugMap = ['coffee'=>'☕','non-coffee'=>'🍵','classic'=>'🥐','savory'=>'🥪','sweet'=>'🍰'];
-          echo $slugMap[$item['cat_slug']] ?? '🍽️';
+          <?php 
+          if (!empty($item['image_url'])) {
+              $imgUrl = htmlspecialchars($item['image_url']);
+              if (strpos($imgUrl, 'http') !== 0 && strpos($imgUrl, '/') !== 0) {
+                  $imgUrl = '../' . $imgUrl;
+              }
+          } else {
+              $imgUrl = "../assets/images/default_" . str_replace('-', '_', $item['cat_slug']) . ".png";
+          }
           ?>
+          <img src="<?= $imgUrl ?>" alt="<?= htmlspecialchars($item['name']) ?>" class="w-full h-full object-cover">
           <?php if ($item['is_featured'] && !$isOut): ?>
           <span class="absolute top-2 left-2 text-[10px] px-2 py-0.5 rounded-full bg-caramel text-white font-bold">★ Featured</span>
           <?php endif; ?>

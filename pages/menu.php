@@ -20,15 +20,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $status  = $_POST['status'] ?? 'active';
         $feat    = isset($_POST['is_featured']) ? 1 : 0;
 
+        $imageUrl = trim($_POST['image_url'] ?? '');
+
         if ($action === 'add') {
-            $s = $db->prepare("INSERT INTO menu_items (category_id,name,description,price,price_hot,price_iced,status,is_featured) VALUES (?,?,?,?,?,?,?,?)");
-            $s->bind_param('issiiisi', $catId, $name, $desc, $price, $priceH, $priceI, $status, $feat);
+            $s = $db->prepare("INSERT INTO menu_items (category_id,name,description,price,price_hot,price_iced,image_url,status,is_featured) VALUES (?,?,?,?,?,?,?,?,?)");
+            $s->bind_param('issiiissi', $catId, $name, $desc, $price, $priceH, $priceI, $imageUrl, $status, $feat);
             $s->execute();
             $msg = 'Menu item added successfully!';
         } else {
             $id = (int)$_POST['item_id'];
-            $s  = $db->prepare("UPDATE menu_items SET category_id=?,name=?,description=?,price=?,price_hot=?,price_iced=?,status=?,is_featured=? WHERE id=?");
-            $s->bind_param('issiiisii', $catId, $name, $desc, $price, $priceH, $priceI, $status, $feat, $id);
+            $s  = $db->prepare("UPDATE menu_items SET category_id=?,name=?,description=?,price=?,price_hot=?,price_iced=?,image_url=?,status=?,is_featured=? WHERE id=?");
+            $s->bind_param('issiiissii', $catId, $name, $desc, $price, $priceH, $priceI, $imageUrl, $status, $feat, $id);
             $s->execute();
             $msg = 'Menu item updated!';
         }
@@ -120,9 +122,19 @@ $emojiMap = ['coffee'=>'☕','non-coffee'=>'🍵','classic'=>'🥐','savory'=>'�
   <?php foreach ($items as $item): ?>
   <div class="bg-white rounded-2xl border border-border shadow-card hover:shadow-hover hover:-translate-y-0.5 transition-all overflow-hidden group">
     <!-- Card Image/Emoji area -->
-    <div class="h-32 flex items-center justify-center text-5xl relative"
+    <div class="h-32 flex items-center justify-center text-5xl relative overflow-hidden"
          style="background:linear-gradient(135deg,#F4EDE5,#EDE0D2)">
-      <?= $emojiMap[$item['cat_slug']] ?? '🍽️' ?>
+      <?php 
+      if (!empty($item['image_url'])) {
+          $imgUrl = htmlspecialchars($item['image_url']);
+          if (strpos($imgUrl, 'http') !== 0 && strpos($imgUrl, '/') !== 0) {
+              $imgUrl = '../' . $imgUrl;
+          }
+      } else {
+          $imgUrl = "../assets/images/default_" . str_replace('-', '_', $item['cat_slug']) . ".png";
+      }
+      ?>
+      <img src="<?= $imgUrl ?>" alt="<?= htmlspecialchars($item['name']) ?>" class="w-full h-full object-cover">
       <?php if ($item['is_featured']): ?>
       <span class="absolute top-2 left-2 text-[10px] px-2 py-0.5 rounded-full bg-caramel text-white font-bold">★ Featured</span>
       <?php endif; ?>
@@ -227,6 +239,10 @@ $emojiMap = ['coffee'=>'☕','non-coffee'=>'🍵','classic'=>'🥐','savory'=>'�
           <textarea name="description" id="fDesc" rows="2" class="w-full border border-border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-caramel/30 resize-none"></textarea>
         </div>
         <div class="col-span-2">
+          <label class="block text-[11px] font-semibold uppercase tracking-wide text-mocha mb-1.5">Image URL (Link Foto)</label>
+          <input type="text" name="image_url" id="fImage" placeholder="https://example.com/photo.jpg or assets/images/photo.png" class="w-full border border-border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-caramel/30">
+        </div>
+        <div class="col-span-2">
           <label class="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" name="is_featured" id="fFeat" class="w-4 h-4 accent-caramel">
             <span class="text-sm font-medium text-[#2B2B2B]">Mark as Featured</span>
@@ -260,6 +276,7 @@ function openEditModal(item) {
   document.getElementById('fPrice').value   = item.price;
   document.getElementById('fPriceH').value  = item.price_hot  || '';
   document.getElementById('fPriceI').value  = item.price_iced || '';
+  document.getElementById('fImage').value   = item.image_url    || '';
   document.getElementById('fStatus').value  = item.status;
   document.getElementById('fFeat').checked  = item.is_featured == 1;
   document.getElementById('itemModal').classList.replace('hidden','flex');
